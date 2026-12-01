@@ -37,7 +37,7 @@ const cake = document.querySelector(".cake");
 // 2. BIRTHDAY PERSON NAME
 // ==========================================
 
-const birthdayPerson = "Shubhangi";
+const birthdayPerson = "Madhuri";
 
 const nameElements = [
     document.getElementById("personName"),
@@ -462,24 +462,22 @@ const songs = [
 
     {
         name: "Birthday Song 🎂",
-        file: "music/song1.mp3"
+        file: "song1.mp3"
     },
 
     {
         name: "Special Song 💖",
-        file: "music/song2.mp3"
+        file: "song2.mp3"
     },
 
     {
         name: "Dreamy Music ✨",
-        file: "music/song3.mp3"
+        file: "song3.mp3"
     }
 
 ];
 
 let currentSong = 0;
-
-
 // Load Song
 
 function loadSong(index) {
