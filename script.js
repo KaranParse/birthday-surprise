@@ -1,9 +1,11 @@
-// ==========================================
-// 1. SELECT HTML ELEMENTS
-// ==========================================
+
+/* ==========================================
+   1. SELECT HTML ELEMENTS
+========================================== */
 
 const surpriseBtn = document.getElementById("surpriseBtn");
 const backBtn = document.getElementById("backBtn");
+const finalBtn = document.getElementById("finalBtn");
 
 const birthdaySection = document.querySelector(".birthday-section");
 const surpriseMessage = document.getElementById("surpriseMessage");
@@ -21,8 +23,6 @@ const nextBtn = document.getElementById("nextBtn");
 const prevBtn = document.getElementById("prevBtn");
 const songName = document.getElementById("songName");
 
-const finalBtn = document.getElementById("finalBtn");
-
 const countdownNumber = document.getElementById("countdownNumber");
 const birthdayCountdown = document.getElementById("birthdayCountdown");
 const birthdayReveal = document.getElementById("birthdayReveal");
@@ -33,9 +33,9 @@ const gift = document.querySelector(".gift");
 const cake = document.querySelector(".cake");
 
 
-// ==========================================
-// 2. BIRTHDAY PERSON NAME
-// ==========================================
+/* ==========================================
+   2. BIRTHDAY PERSON NAME
+========================================== */
 
 const birthdayPerson = "Madhuri";
 
@@ -57,9 +57,9 @@ nameElements.forEach(function (element) {
 });
 
 
-// ==========================================
-// 3. CONFETTI
-// ==========================================
+/* ==========================================
+   3. CONFETTI
+========================================== */
 
 const colors = [
     "#ff1493",
@@ -105,9 +105,9 @@ function createConfetti() {
 }
 
 
-// ==========================================
-// 4. FLOATING HEARTS
-// ==========================================
+/* ==========================================
+   4. FLOATING HEARTS
+========================================== */
 
 const heartEmojis = ["❤️", "💖", "💕", "💗", "💘"];
 
@@ -141,9 +141,9 @@ function createHeart() {
 setInterval(createHeart, 700);
 
 
-// ==========================================
-// 5. FLOATING STARS
-// ==========================================
+/* ==========================================
+   5. FLOATING STARS
+========================================== */
 
 // Static Stars
 
@@ -206,9 +206,9 @@ function createFloatingStar() {
 setInterval(createFloatingStar, 700);
 
 
-// ==========================================
-// 6. BIRTHDAY COUNTDOWN
-// ==========================================
+/* ==========================================
+   6. BIRTHDAY COUNTDOWN
+========================================== */
 
 let count = 10;
 let countdownTimer = null;
@@ -255,9 +255,9 @@ function startBirthdayCountdown() {
 startBirthdayCountdown();
 
 
-// ==========================================
-// 7. BIRTHDAY TYPING MESSAGE
-// ==========================================
+/* ==========================================
+   7. BIRTHDAY TYPING MESSAGE
+========================================== */
 
 const birthdayText =
     "Wishing you a beautiful day filled with happiness, laughter and wonderful memories! 💖";
@@ -295,9 +295,9 @@ function typeBirthdayMessage() {
 }
 
 
-// ==========================================
-// 8. OPEN SURPRISE
-// ==========================================
+/* ==========================================
+   8. OPEN SURPRISE
+========================================== */
 
 if (surpriseBtn) {
 
@@ -334,9 +334,9 @@ if (surpriseBtn) {
 }
 
 
-// ==========================================
-// 9. GO BACK
-// ==========================================
+/* ==========================================
+   9. GO BACK
+========================================== */
 
 if (backBtn) {
 
@@ -369,9 +369,9 @@ if (backBtn) {
 }
 
 
-// ==========================================
-// 10. ENVELOPE & LETTER
-// ==========================================
+/* ==========================================
+   10. ENVELOPE & LETTER
+========================================== */
 
 if (envelope && letter) {
 
@@ -396,9 +396,9 @@ if (envelope && letter) {
 }
 
 
-// ==========================================
-// 11. GIFT ANIMATION
-// ==========================================
+/* ==========================================
+   11. GIFT ANIMATION
+========================================== */
 
 if (gift) {
 
@@ -427,9 +427,9 @@ if (gift) {
 }
 
 
-// ==========================================
-// 12. CAKE ANIMATION
-// ==========================================
+/* ==========================================
+   12. CAKE ANIMATION
+========================================== */
 
 if (cake) {
 
@@ -454,39 +454,45 @@ if (cake) {
 }
 
 
-// ==========================================
-// 13. MUSIC PLAYLIST
-// ==========================================
+/* ==========================================
+   13. MUSIC PLAYLIST
+========================================== */
 
 const songs = [
 
     {
         name: "Birthday Song 🎂",
-        file: "song1.mp3"
+        file: "music/song1.mp3"
     },
 
     {
         name: "Special Song 💖",
-        file: "song2.mp3"
+        file: "music/song2.mp3"
     },
 
     {
         name: "Dreamy Music ✨",
-        file: "song3.mp3"
+        file: "music/song3.mp3"
     }
 
 ];
 
 let currentSong = 0;
+
+
 // Load Song
 
 function loadSong(index) {
 
     if (!bgMusic || !songName) return;
 
-    bgMusic.src = songs[index].file;
+    currentSong = index;
 
-    songName.textContent = songs[index].name;
+    bgMusic.src = songs[currentSong].file;
+
+    songName.textContent = songs[currentSong].name;
+
+    bgMusic.load();
 
 }
 
@@ -509,7 +515,7 @@ function playMusic() {
 
             musicBtn.textContent = "▶️ Play";
 
-            console.log("Music playback failed:", error);
+            console.error("Music Error:", error);
 
         });
 
@@ -529,7 +535,7 @@ function pauseMusic() {
 }
 
 
-// Play / Pause
+// Play / Pause Button
 
 if (musicBtn && bgMusic) {
 
@@ -590,11 +596,31 @@ if (prevBtn) {
 
 // Automatically Play Next Song
 
-if (bgMusic && nextBtn) {
+if (bgMusic) {
 
     bgMusic.addEventListener("ended", function () {
 
-        nextBtn.click();
+        currentSong++;
+
+        if (currentSong >= songs.length) {
+            currentSong = 0;
+        }
+
+        loadSong(currentSong);
+
+        playMusic();
+
+    });
+
+
+    // Music Error
+
+    bgMusic.addEventListener("error", function () {
+
+        console.error(
+            "Song file not found or cannot be played:",
+            bgMusic.src
+        );
 
     });
 
@@ -603,12 +629,12 @@ if (bgMusic && nextBtn) {
 
 // Load First Song
 
-loadSong(currentSong);
+loadSong(0);
 
 
-// ==========================================
-// 14. FINAL SURPRISE - NEW PAGE
-// ==========================================
+/* ==========================================
+   14. FINAL SURPRISE - NEW PAGE
+========================================== */
 
 if (finalBtn) {
 
