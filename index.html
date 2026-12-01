@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Stars -->
+    <div id="stars-container"></div>
+
+    <!-- Floating Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Confetti -->
+    <div id="confetti-container"></div>
+
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+
+            <h2>🎁 A Special Surprise... ♡</h2>
+
+            <!-- Music Player -->
+            <div class="music-player">
+
+                <p id="songName">Birthday Music 🎵</p>
+
+                <div class="music-controls">
+
+                    <button id="prevBtn" type="button">
+                        ⏮️
+                    </button>
+
+                    <button id="musicBtn" type="button">
+                        ▶️ Play
+                    </button>
+
+                    <button id="nextBtn" type="button">
+                        ⏭️
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Birthday Section -->
+        <section class="birthday-section">
+
+            <!-- Gift -->
+            <div class="gift">
+                🎁
+            </div>
+
+
+            <!-- Birthday Content -->
+            <div class="content">
+
+                <!-- Countdown -->
+                <div class="birthday-countdown" id="birthdayCountdown">
+
+                    <h2>Something Special Is Coming... 🎁</h2>
+
+                    <div id="countdownNumber">
+                        10
+                    </div>
+
+                </div>
+
+
+                <!-- Birthday Reveal -->
+                <div class="birthday-reveal" id="birthdayReveal">
+
+                    <h1>🎉 Happy Birthday! 🎂</h1>
+
+                    <h2 id="revealName">
+                        Shubhangi ❤️
+                    </h2>
+
+                    <!-- Birthday Cake -->
+                    <div class="cake">
+                        🎂
+                    </div>
+
+                    <div class="candle-message">
+                        🕯️ Make a Wish! ✨
+                    </div>
+
+                    <!-- Typing Message -->
+                    <p id="typingMessage"></p>
+
+                    <!-- Open Surprise Button -->
+                    <button id="surpriseBtn" type="button">
+                        🎁 Open Your Surprise 💝
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Surprise Message Section -->
+        <section class="surprise-message" id="surpriseMessage">
+
+            <h1>🎉 Surprise! 🎉</h1>
+
+            <h2>
+                Happy Birthday,
+                <span id="surpriseName">Shubhangi</span>! ❤️
+            </h2>
+
+            <p>
+                You are a wonderful person.
+                May your day be filled with love,
+                happiness and beautiful memories! 🎂
+            </p>
+
+
+            <!-- Envelope -->
+            <div class="envelope" id="envelope">
+                💌
+            </div>
+
+            <h3 class="letter-instruction">
+                Tap the envelope to open your letter
+            </h3>
+
+
+            <!-- Birthday Letter -->
+            <div class="letter" id="letter">
+
+                <h2>
+                    Dear <span id="letterName">Shubhangi</span> ❤️
+                </h2>
+
+                <div class="letter-text">
+
+                    <p>
+                        Today is your special day!
+                        I hope your life is always filled with
+                        happiness, smiles and beautiful memories.
+                    </p>
+
+                    <p>
+                        Never stop smiling and always keep
+                        chasing your dreams.
+                    </p>
+
+                    <h3>Happy Birthday! 🎂</h3>
+
+                    <p class="signature">
+                        With lots of wishes ❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Memories Gallery -->
+            <div class="memories" id="memories">
+
+                <h2>Beautiful Memories 📸</h2>
+
+                <p>
+                    Some moments are worth remembering forever ❤️
+                </p>
+
+                <div class="photo-gallery">
+
+                    <!-- Photo 1 -->
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo1.jpeg"
+                            alt="Beautiful memory 1">
+
+                        <p>Beautiful Memory ✨</p>
+
+                    </div>
+
+
+                    <!-- Photo 2 -->
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo2.jpeg"
+                            alt="Special moment 2">
+
+                        <p>Special Moment 💖</p>
+
+                    </div>
+
+
+                    <!-- Photo 3 -->
+                    <div class="photo-card">
+
+                        <img
+                            src="images/photo3.jpeg"
+                            alt="Beautiful memory 3">
+
+                        <p>Always Remember ❤️</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Final Surprise Button -->
+            <div class="final-surprise">
+
+                <button id="finalBtn" type="button">
+                    ✨ One Last Surprise ✨
+                </button>
+
+            </div>
+
+
+            <!-- Final Screen -->
+            <!-- <div class="final-screen" id="finalScreen">
+
+                <div class="final-content">
+
+                    <h1>🎉 Happy Birthday! 🎉</h1>
+
+                    <h2 id="finalName">
+                        Shubhangi ❤️
+                    </h2>
+
+                    <div class="final-heart">
+                        💖
+                    </div>
+
+                    <p>
+                        May your life always be filled with happiness,
+                        endless smiles, beautiful memories
+                        and wonderful dreams!
+                    </p>
+
+                    <h3>Stay Happy Always! 🌸</h3>
+
+                    <button id="closeFinalBtn" type="button">
+                        Back to Surprise ❤️
+                    </button>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- Back Button -->
+            <button id="backBtn" type="button">
+                Go Back ↩️
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Background Music -->
+    <audio id="bgMusic"></audio>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
