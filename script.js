@@ -619,16 +619,72 @@ loadSong(0);
 
 
 /* ==========================================
-   14. FINAL SURPRISE - NEW PAGE
+   14. FINAL SURPRISE - SAME PAGE
 ========================================== */
 
+const finalPage = document.getElementById("finalPage");
+const finalTypingMessage = document.getElementById("finalTypingMessage");
+const backToSurpriseBtn = document.getElementById("backToSurpriseBtn");
+
+const finalMessage =
+    "May your life always be filled with happiness, endless smiles, beautiful memories and wonderful dreams!";
+
+let finalTypingTimer = null;
+
+function typeFinalMessage() {
+
+    if (!finalTypingMessage) return;
+
+    clearInterval(finalTypingTimer);
+
+    finalTypingMessage.textContent = "";
+
+    let i = 0;
+
+    finalTypingTimer = setInterval(function () {
+
+        finalTypingMessage.textContent += finalMessage[i];
+        i++;
+
+        if (i >= finalMessage.length) {
+            clearInterval(finalTypingTimer);
+        }
+
+    }, 45);
+
+}
+
+// One Last Surprise button
 if (finalBtn) {
 
     finalBtn.addEventListener("click", function () {
 
+        surpriseMessage.style.display = "none";
+
+        finalPage.classList.add("show-final");
+
+        window.scrollTo(0, 0);
+
         createConfetti();
 
-        window.location.href = "final.html";
+        typeFinalMessage();
+
+    });
+
+}
+
+// Back to Surprise button
+if (backToSurpriseBtn) {
+
+    backToSurpriseBtn.addEventListener("click", function () {
+
+        clearInterval(finalTypingTimer);
+
+        finalPage.classList.remove("show-final");
+
+        surpriseMessage.style.display = "block";
+
+        window.scrollTo(0, 0);
 
     });
 

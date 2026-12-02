@@ -1419,3 +1419,11 @@ body::after {
     }
 
 }
+
+#finalPage {
+    display: none;
+}
+
+#finalPage.show-final {
+    display: flex;
+}
