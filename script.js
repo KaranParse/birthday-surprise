@@ -458,21 +458,13 @@ if (cake) {
    13. MUSIC PLAYLIST
 ========================================== */
 
-const songs = [
-    {
-        name: "Birthday Song 🎂",
-        file: "song1.mp3"
-    },
-    {
-        name: "Special Song 💖",
-        file: "song2.mp3"
-    },
-    {
-        name: "Dreamy Music ✨",
-        file: "song3.mp3"
-    }
-];
+let currentSong = 0;
 
+const songs = [
+    { name: "Bairan 💖",  file: "music/song1.mp3" },
+    { name: "Barsaat 🎂", file: "music/song2.mp3" },
+    { name: "Jogi ✨",    file: "music/song3.mp3" }
+];
 
 // Load Song
 
